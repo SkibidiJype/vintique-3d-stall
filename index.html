@@ -52,29 +52,50 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #pad button{padding:0;font-size:18px;border-radius:12px;touch-action:none}
 #pad [data-d=f]{grid-area:1/2}#pad [data-d=l]{grid-area:2/1}#pad [data-d=b]{grid-area:3/2}#pad [data-d=r]{grid-area:2/3}
 @media (pointer:coarse){#pad{display:grid}}
-@media (max-width:760px){
- #top{left:10px;top:10px;padding:6px 12px 6px 6px;gap:8px;max-width:calc(100% - 150px)}#top img{width:34px;height:34px}#top b{font-size:15px}#top small{font-size:8px;letter-spacing:1.2px}
+#areas{display:contents}#areasBtn,.shut{display:none}
+@media (max-width:760px),(max-height:480px){
+ #controls{--bar:72px}#controls.solo{--bar:12px}
+ #top{left:10px;top:10px;padding:6px 12px 6px 6px;gap:8px;max-width:calc(100% - 162px)}#top img{width:34px;height:34px;flex:none}#top b{font-size:15px}#top small{font-size:8px;letter-spacing:1px}
  #help{display:none}
  #mapbox{top:10px;right:10px;bottom:auto;width:132px;padding:7px 8px}#mapbox b span{display:none}#map{height:104px;margin-top:3px}
- #controls{left:0;right:0;bottom:0;max-width:none;flex-wrap:nowrap;overflow-x:auto;padding:10px;gap:6px;background:linear-gradient(transparent,#1b1a18f2 40%);scrollbar-width:none}
- #controls::-webkit-scrollbar{display:none}
- #controls button{padding:8px 12px;font-size:11px;flex:none}
- #pad{display:grid;left:10px;bottom:62px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}
- #panel{left:10px;right:10px;top:auto;bottom:58px;width:auto;max-height:64%;min-height:0}
+ #controls{left:0;right:0;bottom:0;max-width:none;display:grid;grid-template-columns:.62fr 1fr 1.28fr;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#1b1a18;border-top:1px solid var(--rule)}
+ #controls.solo{display:block;padding:0;background:none;border:0}
+ #controls .place{display:flex!important;min-width:0;height:52px;padding:4px 6px;border-radius:12px;font-size:11.5px;line-height:1.25;white-space:normal;text-wrap:balance;background:#262421!important;color:var(--ink)!important;border-color:var(--rule)!important}
+ body[data-near=""] #controls .toStreet,body[data-near=A] #controls .toA,body[data-near=B] #controls .toB{background:#f1ece4!important;color:#1b1a18!important;border-color:#f1ece4!important}
+ #areasBtn,#tagBtn{position:absolute;right:10px;width:118px;height:48px;border-radius:14px;font-size:13px;padding:0}
+ #areasBtn{display:inline-flex;bottom:calc(var(--bar) + 12px + env(safe-area-inset-bottom));background:#f1ece4;border-color:#f1ece4;color:#1b1a18}
+ #tagBtn{bottom:calc(var(--bar) + 68px + env(safe-area-inset-bottom))}
+ body[data-near=""] #areasBtn{display:none}
+ #areas{display:none;position:absolute;left:10px;right:10px;bottom:calc(var(--bar) + 12px + env(safe-area-inset-bottom));grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#1b1a18;border:1px solid var(--rule);border-radius:18px;max-height:62vh;overflow:auto;box-shadow:0 14px 30px -8px #000b}
+ #areas button{height:48px;border-radius:12px;font-size:13px;padding:0 8px}
+ #areas .shut{display:inline-flex;grid-column:1/-1;height:42px;background:none;border-color:transparent;opacity:.8}
+ body.areas #areas{display:grid}body.areas #areasBtn,body.areas #tagBtn,body.areas #pad,body:has(#panel.open) #areasBtn,body:has(#panel.open) #tagBtn,body:has(#panel.open) #pad{display:none!important}
+ #pad{display:grid;left:10px;bottom:calc(84px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px)}
+ #panel{left:10px;right:10px;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));width:auto;max-height:64%;min-height:0}
  #pimg{height:130px}
- #toast{bottom:205px}
+ #toast{bottom:calc(84px + 168px)}
+}
+@media (max-height:480px) and (min-width:560px){
+ #controls{--bar:60px;right:auto;border-right:1px solid var(--rule);border-radius:0 14px 0 0}#controls .place{height:42px;width:128px}#controls{grid-template-columns:auto auto auto}
+ #controls.solo{right:0;width:100%}
+ #areasBtn,#tagBtn{position:fixed;right:10px}#areasBtn{bottom:10px}#tagBtn{bottom:66px}
+ body.areas #mapbox{display:none}#areas .shut{grid-column:auto}
+ #areas{position:fixed;left:auto;right:10px;bottom:70px;width:min(460px,calc(100% - 20px));grid-template-columns:repeat(3,1fr);max-height:calc(100% - 70px - 10px)}#areas button{height:44px}
+ #pad{bottom:70px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}
+ #panel{left:auto;width:330px;top:10px;bottom:10px;max-height:none;z-index:2}
+ #toast{bottom:74px}
 }
 #mapbox b i{font-style:normal}
 #top small{text-transform:uppercase}
 .lbl{position:absolute;left:0;top:0;white-space:normal;text-align:center;font:600 16px/1.25 var(--serif);border-radius:12px;padding:9px 16px;background:#1b1a18f2;max-width:230px}
 .lbl::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#1b1a18;border:solid var(--rule);border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
 #controls .main{background:#f1ece4;color:#1b1a18;border-color:#f1ece4}#controls .main:hover{background:#fff;color:#1b1a18}
-#controls .inA,#controls .inB,#tagBtn{display:none}body[data-near=A] .inA,body[data-near=B] .inB,body[data-near=A] #tagBtn,body[data-near=B] #tagBtn{display:inline-flex!important}
-body[data-where=A] .toA,body[data-where=B] .toB{display:none}
+#controls .inA,#controls .inB,body[data-near=""] #tagBtn{display:none}body[data-near=A] .inA,body[data-near=B] .inB{display:inline-flex!important}
+@media (min-width:761px) and (min-height:481px){body[data-where=A] .toA,body[data-where=B] .toB{display:none}}
 @media (max-width:760px){.lbl{font-size:13px;padding:7px 11px;max-width:150px}}
 </style>
 </head>
-<body>
+<body data-near="">
 <canvas id="view" aria-label="3D street with two versions of The Vintique"></canvas>
 <div id="loading">Opening The Vintique…</div>
 
@@ -85,7 +106,10 @@ body[data-where=A] .toA,body[data-where=B] .toB{display:none}
 <div id="help" class="card"><strong>Walk the street</strong><kbd>W</kbd><kbd>S</kbd> or <kbd>↑</kbd><kbd>↓</kbd> walk · <kbd>A</kbd><kbd>D</kbd> step aside · <kbd>←</kbd><kbd>→</kbd> turn<br>Drag to look around. Click a glowing tag to see the piece. Click the map to jump.</div>
 
 <div id="controls">
- <button class="main" data-go="street">The street</button><button class="main toB" data-go="b.outside">Starting from scratch</button><button class="main toA" data-go="a.outside">A few years of successful progress</button><button class="inB" data-go="b.inside">Inside</button><button class="inB" data-go="b.tops">Tops</button><button class="inB" data-go="b.jackets">Jackets &amp; Layers</button><button class="inB" data-go="b.bottoms">Bottoms</button><button class="inB" data-go="b.accessories">Bags &amp; school</button><button class="inB" data-go="b.counter">Counter</button><button class="inB" data-go="b.fitting">Fitting corner</button><button class="inB" data-go="b.boxes">Still unpacking</button><button class="inA" data-go="a.inside">Inside</button><button class="inA" data-go="a.windows">Windows</button><button class="inA" data-go="a.jackets">Jackets &amp; Layers</button><button class="inA" data-go="a.tops">Tops</button><button class="inA" data-go="a.bottoms">Bottoms</button><button class="inA" data-go="a.accessories">Accessories</button><button class="inA" data-go="a.school">School essentials</button><button class="inA" data-go="a.fitting">Fitting room</button><button class="inA" data-go="a.counter">Counter</button><button class="inA" data-go="a.trade">Trade corner</button><button id="tagBtn" class="on" aria-pressed="true">Tags on</button>
+ <button class="place main toStreet" data-go="street">The street</button><button class="place main toB" data-go="b.outside">Starting from scratch</button><button class="place main toA" data-go="a.outside">A few years of successful progress</button>
+ <button id="areasBtn" aria-expanded="false" aria-controls="areas">Go to area</button>
+ <div id="areas"><button class="inB" data-go="b.inside">Inside</button><button class="inB" data-go="b.tops">Tops</button><button class="inB" data-go="b.jackets">Jackets &amp; Layers</button><button class="inB" data-go="b.bottoms">Bottoms</button><button class="inB" data-go="b.accessories">Bags &amp; school</button><button class="inB" data-go="b.counter">Counter</button><button class="inB" data-go="b.fitting">Fitting corner</button><button class="inB" data-go="b.boxes">Still unpacking</button><button class="inA" data-go="a.inside">Inside</button><button class="inA" data-go="a.windows">Windows</button><button class="inA" data-go="a.jackets">Jackets &amp; Layers</button><button class="inA" data-go="a.tops">Tops</button><button class="inA" data-go="a.bottoms">Bottoms</button><button class="inA" data-go="a.accessories">Accessories</button><button class="inA" data-go="a.school">School essentials</button><button class="inA" data-go="a.fitting">Fitting room</button><button class="inA" data-go="a.counter">Counter</button><button class="inA" data-go="a.trade">Trade corner</button><button class="shut">Close</button></div>
+ <button id="tagBtn" class="on" aria-pressed="true">Tags on</button>
 </div>
 
 <div id="mapbox" class="card"><b><i id="mapT"></i> <span id="mapS"></span></b><svg id="map" viewBox="0 0 160 112" role="img" aria-label="Map"></svg></div>
@@ -909,6 +933,8 @@ function inspect(i){const p=products[i];selected=i;
  $('buyLink').href=SITE;$('tradeLink').href=SITE;$('panel').classList.add('open')}
 function closePanel(){$('panel').classList.remove('open');selected=-1}
 $('closeBtn').onclick=closePanel;
+function showAreas(on){document.body.classList.toggle('areas',on);$('areasBtn').setAttribute('aria-expanded',on)}
+$('areasBtn').onclick=()=>{closePanel();showAreas(true)};$('areas').addEventListener('click',()=>showAreas(false));canvas.addEventListener('pointerdown',()=>showAreas(false));
 document.querySelectorAll('button[data-go]').forEach(b=>b.addEventListener('click',()=>goTo(b.dataset.go)));
 $('tagBtn').onclick=()=>{tagsOn=!tagsOn;const b=$('tagBtn');b.textContent=tagsOn?'Tags on':'Tags off';b.classList.toggle('on',tagsOn);b.setAttribute('aria-pressed',tagsOn);if(!tagsOn)closePanel();toast(tagsOn?'Item tags shown':'Item tags hidden')};
 buildMap();
@@ -918,7 +944,7 @@ let mode='',near='';
 const SUB={S:'BUY · SELL · RELOVE',A:'A few years of successful progress',B:'Starting from scratch'};
 function updateUI(){const w=whereZ(cam.z);
  if(w!==mode){mode=w;document.body.dataset.where=w;$('where').textContent=SUB[w];for(const k in mapG)mapG[k].style.display=k===w?'':'none';$('mapT').textContent=MAPS[w].t;$('mapS').textContent=MAPS[w].s}
- const nr=w!=='S'?w:cam.y>EYE+.6?'':cam.z<8.6?'A':cam.z>10.7?'B':'';if(nr!==near){near=nr;document.body.dataset.near=nr;$('controls').scrollLeft=0}
+ const nr=w!=='S'?w:cam.y>EYE+.6?'':cam.z<8.6?'A':cam.z>10.7?'B':'';if(nr!==near){near=nr;document.body.dataset.near=nr;showAreas(false)}
  const m=MAPS[w],mx=Math.max(4,Math.min(156,m.X(cam.x))),my=Math.max(4,Math.min(108,m.Y(cam.z)));meDot.setAttribute('transform',`translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${(m.yaw(cam.yaw)*180/PI).toFixed(1)})`);
  const up=cam.y>EYE+.6;for(const[id,p]of[['lblA',[0,5.0,DOOR_A]],['lblB',[0,4.75,DOOR_B]]]){const e=$(id),s=up&&VP?screenOf(p):null;e.style.display=s?'':'none';
   if(s){const hw=e.offsetWidth/2+8,W=canvas.clientWidth;e.style.transform=`translate(${Math.max(hw,Math.min(W-hw,s.x)).toFixed(1)}px,${s.y.toFixed(1)}px) translate(-50%,-100%)`}}}
